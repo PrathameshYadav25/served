@@ -92,12 +92,6 @@
       "target": "api::recipe.recipe",
       "mappedBy": "author"
     },
-    "saved_recipes": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::saved-recipe.saved-recipe",
-      "mappedBy": "user"
-    },
     "subscriptionTier": {
       "type": "enumeration",
       "required": true,

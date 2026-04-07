@@ -4,19 +4,14 @@
   "info": {
     "singularName": "saved-recipe",
     "pluralName": "saved-recipes",
-    "displayName": "Saved Recipe"
+    "displayName": "Saved Recipe",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "user": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "plugin::users-permissions.user",
-      "inversedBy": "saved_recipes"
-    },
     "recipe": {
       "type": "relation",
       "relation": "manyToOne",

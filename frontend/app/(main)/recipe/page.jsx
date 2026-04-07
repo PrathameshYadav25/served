@@ -318,9 +318,8 @@ function RecipeContent() {
               </Button>
               <PDFDownloadLink
                 document={<RecipePDF recipe={recipe} />}
-                fileName={`${recipe.title
-                  .replace(/\s+/g, "-")
-                  .toLowerCase()}.pdf`}
+                //fileName={`${recipe.title.replace(/\s+/g, "-").toLowerCase()}.pdf`}
+                fileName={`${recipe?.title?.replace(/\s+/g, "-").toLowerCase() || "recipe"}.pdf`}
               >
                 {({ loading }) => (
                   <Button
@@ -348,14 +347,24 @@ function RecipeContent() {
               </h2>
 
               {/* Group by category */}
-              {Object.entries(
+              {
+              /*Object.entries(
                 recipe.ingredients.reduce((acc, ing) => {
                   const cat = ing.category || "Other";
                   if (!acc[cat]) acc[cat] = [];
                   acc[cat].push(ing);
                   return acc;
                 }, {})
-              ).map(([category, items]) => (
+              )*/
+             Object.entries(
+                (recipe?.ingredients || []).reduce((acc, ing) => {
+                  const cat = ing.category || "Other";
+                  if (!acc[cat]) acc[cat] = [];
+                  acc[cat].push(ing);
+                  return acc;
+                }, {})
+              )
+              .map(([category, items]) => (
                 <div key={category} className="mb-6 last:mb-0">
                   <h3 className="text-sm font-bold text-stone-500 uppercase tracking-wide mb-3">
                     {category}
@@ -444,11 +453,11 @@ function RecipeContent() {
               </h2>
 
               <div>
-                {recipe.instructions.map((step, index) => (
+                {(recipe?.instructions || []).map((step, index) => (
                   <div
-                    key={step.step}
+                    key={index}
                     className={`relative pl-12 pb-8 ${
-                      index !== recipe.instructions.length - 1
+                     index !== (recipe?.instructions?.length || 0) - 1
                         ? "border-l-2 border-orange-300 ml-5"
                         : "ml-5"
                     }`}

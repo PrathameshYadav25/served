@@ -27,7 +27,7 @@ export default async function LandingPage() {
                 className="border-2 border-orange-600 text-orange-700 bg-orange-50 text-sm font-bold mb-6 uppercase tracking-wide"
               >
                 <Flame className="mr-1" />
-                #1 AI Cooking Assistant
+                #1 Online Cooking Assistant
               </Badge>
 
               <h1 className="text-6xl md:text-8xl font-bold mb-6 leading-[0.9] tracking-tight">

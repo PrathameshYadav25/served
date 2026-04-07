@@ -24,11 +24,10 @@ export async function getRecipeOfTheDay() {
   }
 }
 
-// Get all categories
 export async function getCategories() {
   try {
     const response = await fetch(`${MEALDB_BASE}/list.php?c=list`, {
-      next: { revalidate: 604800 }, // Cache for 1 week (categories rarely change)
+      next: { revalidate: 604800 }, // Cache for 1 week
     });
 
     if (!response.ok) {
@@ -36,9 +35,15 @@ export async function getCategories() {
     }
 
     const data = await response.json();
+
+    // ✅ Remove Beef & Goat categories
+    const filteredCategories = (data.meals || []).filter(
+      (item) => !["Beef", "Goat", "Lamb" ,"Pork"].includes(item.strCategory)
+    );
+
     return {
       success: true,
-      categories: data.meals || [],
+      categories: filteredCategories,
     };
   } catch (error) {
     console.error("Error fetching categories:", error);

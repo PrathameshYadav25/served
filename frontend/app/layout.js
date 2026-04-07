@@ -9,7 +9,7 @@ import Image from "next/image";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
-  title: "Servd - AI Recipes Platform",
+  title: "Servd - Online Recipes Platform",
   description: "",
 };
 
@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
                 />
               </div>
               <p className="text-stone-500 text-sm">
-                Made with 💗 by RoadsideCoder
+                Made with 💗 by Prathamesh
               </p>
             </div>
           </footer>
